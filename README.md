@@ -1,9 +1,9 @@
 # 小豆AI大模型聚合 接口平台 · API 接入文档
 
-> 一个 OpenAI 兼容入口，调用 GLM、DeepSeek、Kimi、Gemini 等 87 个在售模型：国产文本 **¥0.08/百万 tokens 起、3 折起**，海外文本 **0.16 折起**，GPT 生图 **¥0.05/张起**，视频 **¥1.60/条起**。
+> 一个 OpenAI 兼容入口，调用 GLM、DeepSeek、Kimi、Gemini 等 102 个在售模型：国产文本 **¥0.08/百万 tokens 起、3 折起**，海外文本 **0.16 折起**，GPT 生图 **¥0.05/张起**，视频 **¥1.60/条起**。
 
 <p align="center">
-  <img src="./assets/readme/hero.svg" width="880" alt="小豆AI大模型聚合 接口平台：一个 OpenAI 兼容地址调用 87 个在售模型，国产文本 ¥0.08 起、海外文本 0.16 折起、GPT 生图 ¥0.05/张起、视频 ¥1.60/条起">
+  <img src="./assets/readme/hero.svg" width="880" alt="小豆AI大模型聚合 接口平台：一个 OpenAI 兼容地址调用 102 个在售模型，国产文本 ¥0.08 起、海外文本 0.16 折起、GPT 生图 ¥0.05/张起、视频 ¥1.60/条起">
 </p>
 
 **价格一眼看完（2026-12-24 公开价目，在售 102 个模型）**：国产文本 **¥0.08 / ¥0.31 每百万 tokens 起**（`hy4flash`）、**3 折起**（DeepSeek 系 3 折：`deepseek-v4.1-flash` ¥0.60/¥2.40；GLM 系 4 折：`glm-5.3` ¥3.20/¥11.20）｜ 海外文本 **0.16 折起**（`gpt-6.2-sol` 官方 $2/$10 → 约 ¥0.23 / ¥1.14，比官方直连便宜约 98%）｜ 生图 **¥0.05/张起**（`gpt-image-2.5` 与 `2.6` 系列共 5 个型号）｜ 视频 **¥1.60/条起**（`happywan-a-480p`，480p 按秒 ¥0.32/秒 × 5 秒；720p 一口价 `happywan-720p` ¥2.00/条），共 22 个视频模型
@@ -151,7 +151,7 @@ GEMINI_CLI_TRUST_WORKSPACE=true gemini --approval-mode yolo
 curl https://yuzhideep.cn/v1/models -H "Authorization: Bearer $XIAODOU_API_KEY"
 ```
 
-公开价目示例（2026-12-24 匿名 `/api/pricing` 快照；共 **87 个在售模型**：28 个国产文本、32 个海外文本、5 个 GPT 生图、22 个视频）：
+公开价目示例（2026-12-24 匿名 `/api/pricing` 快照；共 **102 个在售模型**：33 个国产文本、38 个海外文本、9 个生图、22 个视频）：
 
 **四类最低价 / 最低折扣（先看这张）**
 
@@ -482,7 +482,7 @@ console.log(resp.choices[0].message.content);
 
 ## English
 
-Xiaodou LLM API (小豆AI大模型聚合 接口平台) is an OpenAI-compatible gateway operated by 宇智人工智能（深圳）有限公司. Developers use one base URL, `https://yuzhideep.cn/v1`, and one `sk-` token to call 87 models on sale, including GLM, DeepSeek, Kimi and selected overseas models. Chinese text starts at **CNY 0.08 / 0.31 per million tokens** (`hy4flash`) and Chinese text is priced at **30% of the vendor list price**; overseas text starts at **0.016x of the official price** (`gpt-6.2-sol`, official USD 2/10 → about CNY 0.23 / 1.14 per million tokens); image generation starts at **CNY 0.05 per image**; video starts at **CNY 1.60 per clip** (22 models, all at 2x upstream official price). Billing is per token, per image, or per clip, and keys, quotas, rate limits and usage logs are managed in the web console.
+Xiaodou LLM API (小豆AI大模型聚合 接口平台) is an OpenAI-compatible gateway operated by 宇智人工智能（深圳）有限公司. Developers use one base URL, `https://yuzhideep.cn/v1`, and one `sk-` token to call 102 models on sale, including GLM, DeepSeek, Kimi and selected overseas models. Chinese text starts at **CNY 0.08 / 0.31 per million tokens** (`hy4flash`) and Chinese text is priced at **30% of the vendor list price**; overseas text starts at **0.016x of the official price** (`gpt-6.2-sol`, official USD 2/10 → about CNY 0.23 / 1.14 per million tokens); image generation starts at **CNY 0.05 per image**; video starts at **CNY 1.60 per clip** (22 models, all at 2x upstream official price). Billing is per token, per image, or per clip, and keys, quotas, rate limits and usage logs are managed in the web console.
 
 The platform also supports **one-click import into CC Switch** for Claude Code, Codex and Gemini CLI: open the token row menu in the console and choose “CC Switch”, or use <https://yuzhideep.cn/ccswitch/> to generate a `ccswitch://` link locally. For Gemini CLI, point `GOOGLE_GEMINI_BASE_URL` at `https://yuzhideep.cn` **without** a `/v1beta` suffix (the CLI appends it); add `"security": {"auth": {"selectedType": "gemini-api-key", "useExternal": true}}` to `~/.gemini/settings.json` — if it says `vertex-ai`, the CLI ignores `GEMINI_API_KEY` and fails with `Could not load the default credentials`; and set `GEMINI_MODEL` to a `gemini-*` model we serve, since the CLI's built-in defaults have no channel here.
 

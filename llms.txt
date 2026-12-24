@@ -35,7 +35,7 @@
 ## 站内产品页
 
 - [模型 API 平台](https://yuzhideep.cn/api-platform/)：三步接入、接口清单、四类最低价。
-- [模型与价格](https://yuzhideep.cn/pricing/)：87 个在售模型的人民币价目、订阅套餐与点数包。
+- [模型与价格](https://yuzhideep.cn/pricing/)：102 个在售模型的人民币价目、订阅套餐与点数包。
 - [技能库](https://yuzhideep.cn/skills/) ｜ [作品墙](https://yuzhideep.cn/gallery/) ｜ [企业版](https://yuzhideep.cn/enterprise/)：同一账号与余额下的网页创作入口。
 - [AI 支付](https://yuzhideep.cn/ai-pay/)：个人收款与权益管理（内测准备中，未开放收款）。
 
