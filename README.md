@@ -1,14 +1,14 @@
 # 小豆AI大模型聚合 接口平台 · API 接入文档
 
-> 一个 OpenAI 兼容入口，调用 GLM、DeepSeek、Kimi、Gemini 等 96 个在售模型：国产文本 **¥0.08/百万 tokens 起、3 折起**，海外文本 **0.1 折起**，GPT 生图 **¥0.05/张起**，视频 **¥1.60/条起**。
+> 一个 OpenAI 兼容入口，调用 GLM、DeepSeek、Kimi、Gemini 等 87 个在售模型：国产文本 **¥0.08/百万 tokens 起、3 折起**，海外文本 **0.16 折起**，GPT 生图 **¥0.05/张起**，视频 **¥1.60/条起**。
 
 <p align="center">
-  <img src="./assets/readme/hero.svg" width="880" alt="小豆AI大模型聚合 接口平台：一个 OpenAI 兼容地址调用 96 个在售模型，国产文本 ¥0.08 起、海外文本 0.1 折起、GPT 生图 ¥0.05/张起、视频 ¥1.60/条起">
+  <img src="./assets/readme/hero.svg" width="880" alt="小豆AI大模型聚合 接口平台：一个 OpenAI 兼容地址调用 87 个在售模型，国产文本 ¥0.08 起、海外文本 0.16 折起、GPT 生图 ¥0.05/张起、视频 ¥1.60/条起">
 </p>
 
-**价格一眼看完（2026-12-24 公开价目）**：国产文本 **¥0.08 / ¥0.31 每百万 tokens 起**（`hy4flash`）、**3 折起**（DeepSeek 系 3 折：`deepseek-v4.1-flash` ¥0.60/¥2.40；GLM 系 4 折：`glm-5.3` ¥3.20/¥11.20）｜ 海外文本 **0.1 折起**（`gpt-6.1-sol` 官方 $2/$10 → 约 ¥0.15/¥0.76，比官方直连便宜约 99%）｜ 生图 **¥0.05/张起**（`gpt-image-2.6` / `2.5` / `2.6-flare`）｜ 视频 **¥1.60/条起**（`happywan-a-480p`，480p 按秒 ¥0.32/秒 × 5 秒；720p 一口价 `happywan-720p` ¥2.00/条），共 22 个视频模型
+**价格一眼看完（2026-12-24 公开价目，在售 102 个模型）**：国产文本 **¥0.08 / ¥0.31 每百万 tokens 起**（`hy4flash`）、**3 折起**（DeepSeek 系 3 折：`deepseek-v4.1-flash` ¥0.60/¥2.40；GLM 系 4 折：`glm-5.3` ¥3.20/¥11.20）｜ 海外文本 **0.16 折起**（`gpt-6.2-sol` 官方 $2/$10 → 约 ¥0.23 / ¥1.14，比官方直连便宜约 98%）｜ 生图 **¥0.05/张起**（`gpt-image-2.5` 与 `2.6` 系列共 5 个型号）｜ 视频 **¥1.60/条起**（`happywan-a-480p`，480p 按秒 ¥0.32/秒 × 5 秒；720p 一口价 `happywan-720p` ¥2.00/条），共 22 个视频模型
 
-> 价格口径以本页为准：海外文本最低是 **0.1 折（官方价 0.01 倍）** 的 `gpt-6.1-sol`，不是所有海外模型都 0.1 折；国产文本最低 **¥0.08 / ¥0.31 每百万 tokens**（`hy4flash`），国产模型 **3 折起**。价格可能调整，以控制台「模型与价格」为准。
+> 价格口径以本页为准：海外文本最低是 **0.16 折（官方价 0.016 倍）** 的 `gpt-6.2-sol`，不是所有海外模型都 0.16 折；国产文本最低 **¥0.08 / ¥0.31 每百万 tokens**（`hy4flash`），国产模型 **3 折起**。价格可能调整，以控制台「模型与价格」为准。
 
 **直接找**：[30 秒接入](#30-秒接入) ｜ [导入 CC Switch](#导入-cc-switchclaude-code--codex--gemini-cli) ｜ [支持哪些模型](#支持哪些模型) ｜ [价格怎么算](#价格怎么算) ｜ [接口清单](#接口清单) ｜ [错误码](#错误码与排查) ｜ [常见问题](#常见问题)
 
@@ -20,7 +20,7 @@
 
 ## 这个平台是什么
 
-小豆AI大模型聚合 接口平台是宇智人工智能（深圳）有限公司运营的大模型 API 聚合服务：开发者只用**一个 OpenAI 兼容地址** `https://yuzhideep.cn/v1` 和一枚 `sk-` 开头的令牌，就能调用 GLM、DeepSeek、Kimi 等国产模型与部分海外模型；平台按 token、按张或按条计费：**国产文本低至 ¥0.08 / ¥0.31 每百万 tokens（`hy4flash`），国产文本 3 折起**、**海外文本低至 0.1 折（`gpt-6.1-sol`）**、**GPT 生图低至 ¥0.05/张**、**视频 ¥1.60/条起**；密钥、额度、限速与调用明细都在网页控制台管理。
+小豆AI大模型聚合 接口平台是宇智人工智能（深圳）有限公司运营的大模型 API 聚合服务：开发者只用**一个 OpenAI 兼容地址** `https://yuzhideep.cn/v1` 和一枚 `sk-` 开头的令牌，就能调用 GLM、DeepSeek、Kimi 等国产模型与部分海外模型；平台按 token、按张或按条计费：**国产文本低至 ¥0.08 / ¥0.31 每百万 tokens（`hy4flash`），国产文本 3 折起**、**海外文本低至 0.16 折（`gpt-6.2-sol`）**、**GPT 生图低至 ¥0.05/张**、**视频 ¥1.60/条起**；密钥、额度、限速与调用明细都在网页控制台管理。
 
 它解决的是一个很具体的问题：同时用三四家模型时，每家一套密钥、一套计费、一套 SDK、一套错误码；换模型要改代码，对账要开四张表。把 `base_url` 指向本平台后，换模型只改 `model` 一个字段，账单也只有一份。
 
@@ -36,8 +36,8 @@
 | 鉴权 | 请求头 `Authorization: Bearer sk-...` |
 | 计费单位 | 人民币 / 100 万 tokens，输入与输出分别计价 |
 | 国产文本价格 | **¥0.08 / ¥0.31 每百万 tokens 起**（`hy4flash`）；国产模型 **×0.3（3 折）起** |
-| 海外文本价格 | 官方价 **0.1 折起**（示例：`gpt-6.1-sol` 官方 $2/$10 → 本站约 ¥0.15/¥0.76 每百万 tokens） |
-| 生图价格 | **¥0.05/张起**（`gpt-image-2.5`、`gpt-image-2.6`） |
+| 海外文本价格 | 官方价 **0.16 折起**（示例：`gpt-6.2-sol` 官方 $2/$10 → 本站约 ¥0.23 / ¥1.14 每百万 tokens） |
+| 生图价格 | **¥0.05/张起**（`gpt-image-2.5` 与 `2.6` 系列共 5 个型号） |
 | 视频价格 | **¥1.60/条起**（`happywan-a-480p`，480p 按秒 ¥0.32/秒 × 5 秒；`happywan-720p` 720p 一口价 ¥2.00/条）；共 22 个视频模型，按条或按秒计费 |
 | 注册方式 | 微信扫码首次登录，绑定手机号（短信验证）并设置密码即完成注册 |
 | 默认限速 | 每令牌 **60 次/分钟** |
@@ -151,15 +151,15 @@ GEMINI_CLI_TRUST_WORKSPACE=true gemini --approval-mode yolo
 curl https://yuzhideep.cn/v1/models -H "Authorization: Bearer $XIAODOU_API_KEY"
 ```
 
-公开价目示例（2026-12-23 公开价目；共 96 个在售模型）：
+公开价目示例（2026-12-24 匿名 `/api/pricing` 快照；共 **87 个在售模型**：28 个国产文本、32 个海外文本、5 个 GPT 生图、22 个视频）：
 
 **四类最低价 / 最低折扣（先看这张）**
 
 | 类型 | 最低价（本站） | 最低折扣（按公开参考价） |
 | --- | --- | --- |
 | 国产文本 | 最低 `hy4flash` **¥0.08 / ¥0.31** | **3 折起**（`deepseek-v4.1-flash`、`hy4flash` 等；GLM 系 4 折） |
-| 海外文本 | `claude-haiku-5.5` 约 **¥0.26 / ¥1.31**（3.6 折） | **0.1 折**（`gpt-6.1-sol`，官方 $2/$10 → 约 ¥0.15 / ¥0.76） |
-| 生图 | **¥0.05/张**（`gpt-image-2.5`、`gpt-image-2.6`） | 约 **3.1 折**（对比市场参考价 ¥0.16/张） |
+| 海外文本 | `gpt-6.2-sol` 约 **¥0.23 / ¥1.14**（官方 $2/$10） | **0.16 折**（仅该模型；其余海外模型按实时挂牌价，每日可能调整） |
+| 生图 | **¥0.05/张**（`gpt-image-2.5` 与 `2.6` 系列 5 个型号） | 约 **3.1 折**（对比市场参考价 ¥0.16/张） |
 | 视频 | **¥1.60/条**（`happywan-a-480p`，480p 按秒 ¥0.32/秒 × 5 秒） | 按条或按秒计费（`happywan-720p` ¥2.00/条） |
 
 > 折扣以厂商公开挂牌价或标注的市场参考价为基准；标「约」的参考价为估算或市场价，不参与实际扣费。
@@ -186,39 +186,64 @@ curl https://yuzhideep.cn/v1/models -H "Authorization: Bearer $XIAODOU_API_KEY"
 | `minimax-m3.1-flash` | ¥1.00 / ¥4.00 | **¥0.30 / ¥1.20** |
 | `step-5-preview` | ¥7.00 / ¥20.00 | **¥2.10 / ¥6.00** |
 
-**海外文本：官方价 0.1 折起（2026-12-03 参考价）**
+**海外文本：官方价 0.16 折起（2026-12-24 快照；按上游成本每日自动调价，共 38 个型号）**
 
 | 模型 | 官方价（USD / 100 万 tokens，入 / 出） | 本站价（CNY / 100 万 tokens） | 约折扣 |
 | --- | --- | --- | --- |
-| `gpt-6.1-sol` | $2 / $10 | **¥0.15 / ¥0.76** | **0.1 折** |
-| `claude-opus-4.6` | $5 / $25 | ¥2.48 / ¥12.40 | 0.68 折 |
-| `gpt-5.6-terra` | $2 / $12 | ¥1.15 / ¥6.91 | 0.79 折 |
-| `claude-opus-4.7` | $5 / $25 | ¥3.02 / ¥15.12 | 0.83 折 |
-| `gpt-6.2-sol` | $2 / $10 | ¥2.60 / ¥13.00 | 1.78 折 |
-| `claude-opus-5.5` | $4 / $20 | ¥7.00 / ¥35.00 | 2.4 折 |
-| `claude-haiku-5.5` | $0.1 / $0.5 | **¥0.26 / ¥1.31**（最低单价） | 3.6 折 |
-| `gemini-3.8-flash` | — | **¥1.53 / ¥7.63** | — |
-| `gemini-4-neon` | — | **¥4.58 / ¥22.89** | — |
-| `gemini-3.5-flash-lite` | — | ¥0.63 / ¥5.26 | — |
-| `gemini-3.1-flash-lite` | — | ¥0.99 / ¥5.95 | — |
-| `gemini-3.6-flash` | — | ¥2.90 / ¥14.49 | — |
-| `gemini-3.1-pro` | — | ¥11.44 / ¥68.66 | — |
+| `claude-haiku-5.5` | $0.1 / $0.5 | ¥0.11 / ¥0.53 | 1.4 折 |
+| `gpt-5.6-terra` | $2 / $12 | ¥0.23 / ¥1.37 | 0.16 折 |
+| `gpt-6.2-sol` | $2 / $10 | ¥0.23 / ¥1.14 | 0.16 折 |
+| `gpt-6.1-terra` | — | ¥0.32 / ¥1.58 | — |
+| `gpt-6-sol` | — | ¥0.34 / ¥1.69 | — |
+| `gpt-6.1-sol` | $2 / $10 | **¥0.34 / ¥1.71** | 0.23 折 |
+| `claude-haiku-4.5` | — | ¥0.38 / ¥1.89 | — |
+| `grok-4.7` | — | ¥0.46 / ¥1.37 | — |
+| `gemini-3.1-flash-lite` | — | ¥0.55 / ¥3.27 | — |
+| `gemini-2.5-flash` | — | ¥0.60 / ¥4.99 | — |
+| `gemini-3.5-flash-lite` | — | ¥0.60 / ¥5.04 | — |
+| `claude-sonnet-5` | — | ¥0.76 / ¥3.81 | — |
+| `grok-4.5` | — | ¥0.78 / ¥2.35 | — |
+| `grok-4.6` | — | ¥0.78 / ¥2.35 | — |
+| `gpt-6.2-astra` | — | ¥0.92 / ¥4.58 | — |
+| `claude-opus-4.7` | $5 / $25 | ¥0.95 / ¥4.77 | 0.26 折 |
+| `claude-opus-4.8` | — | ¥0.95 / ¥4.77 | — |
+| `claude-opus-4.6` | $5 / $25 | ¥0.95 / ¥4.77 | 0.26 折 |
+| `claude-opus-5` | — | ¥0.95 / ¥4.77 | — |
+| `claude-sonnet-5.5` | — | ¥1.05 / ¥5.26 | — |
+| `gpt-6-astra` | — | ¥1.14 / ¥5.72 | — |
+| `gpt-5.6-sol` | — | ¥1.14 / ¥6.87 | — |
+| `gemini-3.8-flash` | — | ¥1.16 / ¥5.81 | — |
+| `gpt-6.3-astra` | — | ¥1.37 / ¥6.83 | — |
+| `claude-opus-5.5` | $4 / $20 | ¥1.53 / ¥7.63 | 0.52 折 |
+| `gemini-3.6-flash` | — | ¥1.64 / ¥8.18 | — |
+| `gemini-4-hydrogen` | — | ¥1.79 / ¥8.94 | — |
+| `gemini-3.1-pro` | — | ¥1.84 / ¥11.04 | — |
+| `gemini-4-helium` | — | ¥2.33 / ¥11.63 | — |
+| `claude-fable-5.2` | — | ¥2.89 / ¥14.45 | — |
+| `claude-fable-5` | — | ¥3.68 / ¥18.40 | — |
+| `claude-fable-5.1` | — | ¥3.81 / ¥19.07 | — |
+| `gemini-4-neon` | — | ¥4.47 / ¥22.34 | — |
+| `gemini-4-carbon` | — | ¥5.39 / ¥26.94 | — |
+| `gemini-4-argon` | — | ¥6.31 / ¥31.54 | — |
+| `claude-sonnet-5.6` | — | ¥6.48 / ¥32.42 | — |
+| `claude-opus-5.6` | — | ¥11.44 / ¥57.22 | — |
+| `claude-sonnet-4.5` | — | ¥19.71 / ¥98.55 | — |
 
 > 上表为参考价格，实时价格以控制台为准。
 
-**生图：按张**
+**生图：按张（2026-12-24 快照，共 9 个型号）**
 
 | 模型 | 价格 | 约折扣 |
 | --- | --- | --- |
-| `gpt-image-2.5` | **¥0.05/张**（最低价） | — |
+| `gemini-3.1-flash-image` | **¥0.05/张**（最低价） | — |
+| `gpt-image-2` | **¥0.05/张** | — |
+| `gpt-image-2.5` | **¥0.05/张** | — |
+| `gpt-image-2.5-flare` | **¥0.05/张** | — |
+| `gpt-image-2.5-sunburst` | **¥0.05/张** | — |
 | `gpt-image-2.6` | **¥0.05/张** | — |
-| `gpt-image-2.5-flare` | ¥0.05/张 | — |
-| `gpt-image-2.5-sunburst` | ¥0.05/张 | — |
-| `gpt-image-2.6-flare` | ¥0.05/张 | — |
-| `gpt-image-2.6-sunburst` | ¥0.05/张 | — |
-| `gpt-image-2` | ¥0.05/张 | — |
-| `grok-imagine-image` | ¥0.111/张 | — |
-| `gemini-3.1-flash-image` | ¥0.2628/张 | — |
+| `gpt-image-2.6-flare` | **¥0.05/张** | — |
+| `gpt-image-2.6-sunburst` | **¥0.05/张** | — |
+| `grok-imagine-image` | **¥0.05/张** | — |
 
 **视频：按条 / 按秒（共 22 个模型）**
 
@@ -283,11 +308,11 @@ curl -L https://yuzhideep.cn/v1/videos/<TASK_ID>/content -H "Authorization: Bear
 | 类型 | 怎么算 | 当前公开价（示例） |
 | --- | --- | --- |
 | 国产文本 | DeepSeek 系 ×0.3、GLM 系 ×0.4、其余 ×0.3 起 | `hy4flash` ¥0.08 / ¥0.31；`deepseek-v4.1-flash` ¥0.60 / ¥2.40；`glm-5.3` ¥3.20 / ¥11.20 |
-| 海外文本 | 官方价 0.1 折起 | `gpt-6.1-sol` 约 ¥0.15 / ¥0.76；最低单价 `claude-haiku-5.5` 约 ¥0.26 / ¥1.31（3.6 折） |
-| 生图 | 按张 | `gpt-image-2.5` / `2.6` ¥0.05/张 |
+| 海外文本 | 官方价 0.16 折起 | `gpt-6.2-sol` 约 ¥0.23 / ¥1.14；其余海外模型按控制台实时挂牌价（每日可能调整） |
+| 生图 | 按张 | `gpt-image-2.5` 与 `2.6` 系列 ¥0.05/张 |
 | 视频 | 按条或按秒 | `happywan-a-480p` ¥1.60/条起（480p 按秒 ¥0.32/秒 × 5 秒）；`happywan-720p` ¥2.00/条（720p 一口价） |
 
-**关于最低折扣**：当前公开价目里的最低折扣是 **0.1 折**（`gpt-6.1-sol`，官方 $2/$10 → 本站约 ¥0.15/¥0.76），不是所有海外模型都 0.1 折；国产文本最低是 **¥0.08 / ¥0.31 每百万 tokens**（`hy4flash`）。这类价格按厂商公开挂牌价折扣，可能随厂商价格调整，**不承诺 SLA**；生产环境请准备降级路径，不要把单一低价档写成默认承诺。
+**关于最低折扣**：当前公开价目里的最低折扣是 **0.16 折**（`gpt-6.2-sol`，官方 $2/$10 → 本站约 ¥0.23 / ¥1.14），不是所有海外模型都 0.16 折；国产文本最低是 **¥0.08 / ¥0.31 每百万 tokens**（`hy4flash`）。这类价格按厂商公开挂牌价折扣，可能随厂商价格调整，**不承诺 SLA**；生产环境请准备降级路径，不要把单一低价档写成默认承诺。
 
 **计费边界**（同样写在用户协议里，这里直说）：
 
@@ -420,7 +445,7 @@ console.log(resp.choices[0].message.content);
 答：国产文本按厂商公开挂牌价折扣零售，输入与输出同折扣，单位是人民币 / 100 万 tokens：DeepSeek 系按「高峰标准价」×0.3（3 折），GLM 系 ×0.4（4 折），其余国产 ×0.3 起；最低 `hy4flash` ¥0.08 / ¥0.31。例如 `deepseek-v4.1-flash` 官方高峰 ¥2 / ¥8，本站 ¥0.60 / ¥2.40；`glm-5.3` 官方 ¥8 / ¥28，本站 ¥3.20 / ¥11.20。最终扣费以控制台「日志」里的实际 tokens 为准。
 
 **问：海外模型最低几折？**
-答：当前公开价目最低是 **0.1 折**：`gpt-6.1-sol` 官方 $2/$10，本站约 ¥0.15/¥0.76 每百万 tokens（按 7.3 CNY/USD 折算，比官方直连便宜约 99%）；最低单价的海外文本是 `claude-haiku-5.5`，约 ¥0.26/¥1.31（3.6 折）。生图最低 **¥0.05/张**（`gpt-image-2.5` / `2.6`），视频 **¥1.60/条起**（`happywan-a-480p`）。价格可能调整，以控制台「模型与价格」为准；不承诺 SLA。
+答：当前公开价目最低是 **0.16 折**：`gpt-6.2-sol` 官方 $2/$10，本站约 ¥0.23 / ¥1.14 每百万 tokens（按 7.3 CNY/USD 折算，比官方直连便宜约 98%）；其余海外模型按控制台实时挂牌价计费，价格可能每日调整。生图最低 **¥0.05/张**（`gpt-image-2.5` 与 `2.6` 系列共 5 个型号），视频 **¥1.60/条起**（`happywan-a-480p`）。价格可能调整，以控制台「模型与价格」为准；不承诺 SLA。
 
 **问：支持 OpenAI 官方 SDK 吗？**
 答：支持。把 `base_url` 改成 `https://yuzhideep.cn/v1`、`api_key` 填令牌即可，其余代码不用动。流式、工具调用、多轮上下文按模型能力工作。
@@ -451,12 +476,13 @@ console.log(resp.choices[0].message.content);
 | **小豆集市** | 不用写代码，上架数字商品就能开卖 | <https://xdjishi.cn/> | [GitHub](https://github.com/xiaodou-official/xiaodou-market) ｜ [Gitee](https://gitee.com/lu-wulei/xiaodou-market) |
 
 - 品牌总站（三条线的入口与备案信息）：<https://www.xiaodouap.cn/>
+- 站内产品页：[模型 API 平台](https://yuzhideep.cn/api-platform/) ｜ [技能库](https://yuzhideep.cn/skills/) ｜ [作品墙](https://yuzhideep.cn/gallery/) ｜ [企业版](https://yuzhideep.cn/enterprise/) ｜ [模型与价格](https://yuzhideep.cn/pricing/) ｜ [AI 支付（内测准备中）](https://yuzhideep.cn/ai-pay/)
 - App 端产品说明：<https://github.com/xiaodou-official/xiaodou-app>
 - 接入文档网页版：<https://www.xiaodouap.cn/llm-api/>
 
 ## English
 
-Xiaodou LLM API (小豆AI大模型聚合 接口平台) is an OpenAI-compatible gateway operated by 宇智人工智能（深圳）有限公司. Developers use one base URL, `https://yuzhideep.cn/v1`, and one `sk-` token to call 96 models on sale, including GLM, DeepSeek, Kimi and selected overseas models. Chinese text starts at **CNY 0.08 / 0.31 per million tokens** (`hy4flash`) and Chinese text is priced at **30% of the vendor list price**; overseas text starts at **0.01x of the official price** (`gpt-6.1-sol`, official USD 2/10 → about CNY 0.15/0.76 per million tokens); image generation starts at **CNY 0.05 per image**; video starts at **CNY 1.60 per clip** (22 models, all at 2x upstream official price). Billing is per token, per image, or per clip, and keys, quotas, rate limits and usage logs are managed in the web console.
+Xiaodou LLM API (小豆AI大模型聚合 接口平台) is an OpenAI-compatible gateway operated by 宇智人工智能（深圳）有限公司. Developers use one base URL, `https://yuzhideep.cn/v1`, and one `sk-` token to call 87 models on sale, including GLM, DeepSeek, Kimi and selected overseas models. Chinese text starts at **CNY 0.08 / 0.31 per million tokens** (`hy4flash`) and Chinese text is priced at **30% of the vendor list price**; overseas text starts at **0.016x of the official price** (`gpt-6.2-sol`, official USD 2/10 → about CNY 0.23 / 1.14 per million tokens); image generation starts at **CNY 0.05 per image**; video starts at **CNY 1.60 per clip** (22 models, all at 2x upstream official price). Billing is per token, per image, or per clip, and keys, quotas, rate limits and usage logs are managed in the web console.
 
 The platform also supports **one-click import into CC Switch** for Claude Code, Codex and Gemini CLI: open the token row menu in the console and choose “CC Switch”, or use <https://yuzhideep.cn/ccswitch/> to generate a `ccswitch://` link locally. For Gemini CLI, point `GOOGLE_GEMINI_BASE_URL` at `https://yuzhideep.cn` **without** a `/v1beta` suffix (the CLI appends it); add `"security": {"auth": {"selectedType": "gemini-api-key", "useExternal": true}}` to `~/.gemini/settings.json` — if it says `vertex-ai`, the CLI ignores `GEMINI_API_KEY` and fails with `Could not load the default credentials`; and set `GEMINI_MODEL` to a `gemini-*` model we serve, since the CLI's built-in defaults have no channel here.
 
@@ -474,7 +500,7 @@ Docs: <https://www.xiaodouap.cn/llm-api/> ｜ English page: <https://yuzhideep.c
 
 ## 版本与许可
 
-- 文档版本：v1.5.9（2026-12-17 DeepSeek 系改按高峰标准价 3 折、GLM 系 4 折；v1.5.8 下架 `-t` 后缀型号与 DeepSeek 专注模式；v1.5.1 勘误 Gemini CLI 接入）。变更见 [CHANGELOG](./docs/changelog.md)。
+- 文档版本：v1.6.4（2026-12-24 在售模型数对齐 102、海外/生图价目按当日快照刷新、补产品页入口；v1.6.3 新增 3 个国产引流型号；v1.6.2 GPT 生图 ¥0.05/张；v1.6.1 `hy4flash-free` 下架；v1.6.0 视频切换映流 22 模型；v1.5.9 DeepSeek 系 3 折、GLM 系 4 折）。变更见 [CHANGELOG](./docs/changelog.md)。
 - 内容许可：**CC BY 4.0**（[LICENSE](./LICENSE)）；示例代码：**MIT**（[LICENSE-CODE](./LICENSE-CODE)）。
 - 发布参数与快照方式：见 [PUBLISHING.md](./PUBLISHING.md)。
 - 「小豆」「小豆AI大模型聚合」是宇智人工智能（深圳）有限公司的品牌；文档可整段引用，请保留出处链接。
